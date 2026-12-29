@@ -26,7 +26,12 @@ All source code, synthetic test fixtures, independent verification oracles, muta
   - W3C Selection API (`anchorNode`/`anchorOffset`, `focusNode`/`focusOffset`, direction `"forward"|"backward"|"none"`, `isCollapsed`).
 - **Runtime Dependencies**: Exclusively Python 3.12 standard library (PSF License) and standard `python:3.12-slim` container base image (`network = false`).
 
-## Licensing & Upstream Terms Status (Pending Confirmation)
+## Licensing & Upstream Terms Status
 
-- **AUTHORIZATION_STATUS**: `PENDING_CONFIRMATION`
-- **Upstream Bid Provenance Note**: Built against ClawHunt Order #22794 / Bid #99648 (`#13781`). Full original upstream bid submission terms, public repository visibility, and explicit AI model training / evaluation / derivative modification licensing rights are **pending explicit written confirmation by Simon and PhoenAIx_Codex** prior to any public release or external model-training distribution.
+- **AUTHORIZATION_STATUS**: `CONFIRMED`
+- **Rightsholder confirmation (2026-12-29)**: Simon Huang / PhoenAIx Studio explicitly confirmed publication of this repository and authorized MIT licensing of the original materials they own or have authority to license, including AI training, evaluation, benchmarking and derivative modification. The MIT license is recorded in `LICENSE`. This grant applies only to the independently produced original materials covered by that authority; it does not relicense third-party components or override upstream contractual restrictions. Python 3.12 stdlib and the base container retain their respective original licenses.
+- **Blind trial evidence**: The independently produced candidate and its original replay evidence are preserved under `trial/` (see `trial/ATTEMPT.md`, `trial/engine.py`, and `trial/review.json`). The recorded blind-trial result is 44/44 cases, rubric 100.0/100, 0 blockers; this is distinct from the reference solution and is not a new rerun by the submitting agent.
+- Built against Order #22794 / Bid #99648 (#13781); upstream requirements and any restrictions remain distinct from the grant for independently produced materials.
+
+
+The complete immutable file inventory and current SHA-256 digests are in `SHA256SUMS`; original trial records are retained without editing.
