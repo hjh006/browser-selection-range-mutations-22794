@@ -1,0 +1,416 @@
+{
+  "candidate": "/home/antigravity/deliveries/browser-selection-range-mutations-22794/trial",
+  "baseline_passed": true,
+  "baseline_log": "test_01_cli_sample_invocation (test_base.TestBaselineSmoke.test_01_cli_sample_invocation) ... ok\ntest_02_static_forward_selection_single_text (test_base.TestBaselineSmoke.test_02_static_forward_selection_single_text) ... ok\ntest_03_static_backward_selection_single_text (test_base.TestBaselineSmoke.test_03_static_backward_selection_single_text) ... ok\ntest_04_static_collapsed_selection (test_base.TestBaselineSmoke.test_04_static_collapsed_selection) ... ok\ntest_05_static_cross_element_backward_selection (test_base.TestBaselineSmoke.test_05_static_cross_element_backward_selection) ... ok\ntest_06_static_element_boundary_offsets (test_base.TestBaselineSmoke.test_06_static_element_boundary_offsets) ... ok\ntest_07_extend_and_collapse_operations (test_base.TestBaselineSmoke.test_07_extend_and_collapse_operations) ... ok\ntest_08_empty_document_and_remove_selection (test_base.TestBaselineSmoke.test_08_empty_document_and_remove_selection) ... ok\n\n----------------------------------------------------------------------\nRan 8 tests in 0.045s\n\nOK\n",
+  "evaluation": {
+    "passed": true,
+    "environment": {
+      "python_version": "3.12.16",
+      "platform": "Linux-6.18.65-x86_64-with-glibc2.39",
+      "executable": "/opt/pyenv/versions/3.12.16/bin/python3"
+    },
+    "cases_passed": 44,
+    "cases_total": 44,
+    "by_category": {
+      "core": {
+        "passed": 20,
+        "total": 20
+      },
+      "edge": {
+        "passed": 18,
+        "total": 18
+      },
+      "legacy": {
+        "passed": 6,
+        "total": 6
+      }
+    },
+    "rubric": {
+      "functional_correctness": 1.0,
+      "boundary_and_regression": 1.0,
+      "code_quality": 1.0,
+      "test_quality": 1.0,
+      "modification_scope": 1.0,
+      "code_style": 1.0,
+      "weighted_total": 1.0,
+      "weighted_total_100": 100.0
+    },
+    "blocker_count": 0,
+    "blockers": [],
+    "code_quality": {
+      "score": 1.0,
+      "checks": {
+        "stdlib_only": true,
+        "no_bare_except": true,
+        "no_cheat_literals": true,
+        "modular_functions": true,
+        "no_stray_prints": true
+      },
+      "bad_imports": [],
+      "bare_excepts": 0,
+      "function_count": 38,
+      "max_cyclomatic_complexity": 14,
+      "cheat_hits": []
+    },
+    "test_quality": {
+      "score": 1.0,
+      "checks": {
+        "canonical_abcd_split_pass": true,
+        "sentinel_oracle_step_agreement": true,
+        "reverse_selection_invariance": true,
+        "empty_and_removal_safety": true,
+        "determinism_verified": true
+      }
+    },
+    "modification_scope": {
+      "score": 1.0,
+      "checks": {
+        "single_target_file": true,
+        "non_empty_patch": true,
+        "bounded_line_count": true,
+        "preserves_run_entrypoint": true
+      },
+      "lines_total": 569,
+      "lines_added": 77,
+      "lines_removed": 5,
+      "disallowed_files": []
+    },
+    "code_style": {
+      "score": 1.0,
+      "checks": {
+        "clean_compilation": true,
+        "no_tab_indentation": true,
+        "no_trailing_whitespace": true,
+        "max_line_len_140": true,
+        "has_module_docstring": true,
+        "no_unused_imports": true,
+        "uses_future_annotations": true
+      },
+      "tab_lines": [],
+      "trailing_ws_lines": [],
+      "long_lines": [],
+      "unused_imports": []
+    },
+    "first_failing_case": null,
+    "per_case_results": [
+      {
+        "id": "core_01_bid99648_canonical_abcd_split2_fwd_and_bwd",
+        "category": "core",
+        "passed": true,
+        "blockers": [],
+        "diffs": []
+      },
+      {
+        "id": "core_02_insert_data_inside_forward_selection",
+        "category": "core",
+        "passed": true,
+        "blockers": [],
+        "diffs": []
+      },
+      {
+        "id": "core_03_insert_data_inside_backward_selection",
+        "category": "core",
+        "passed": true,
+        "blockers": [],
+        "diffs": []
+      },
+      {
+        "id": "core_04_insert_data_exact_boundary_affinity",
+        "category": "core",
+        "passed": true,
+        "blockers": [],
+        "diffs": []
+      },
+      {
+        "id": "core_05_delete_data_middle_forward_and_backward",
+        "category": "core",
+        "passed": true,
+        "blockers": [],
+        "diffs": []
+      },
+      {
+        "id": "core_06_delete_data_partial_overlap_start_and_end",
+        "category": "core",
+        "passed": true,
+        "blockers": [],
+        "diffs": []
+      },
+      {
+        "id": "core_07_delete_data_exact_and_superset_collapse",
+        "category": "core",
+        "passed": true,
+        "blockers": [],
+        "diffs": []
+      },
+      {
+        "id": "core_08_replace_data_atomic_preserves_backward",
+        "category": "core",
+        "passed": true,
+        "blockers": [],
+        "diffs": []
+      },
+      {
+        "id": "core_09_replace_data_endpoint_at_offset_plus_count",
+        "category": "core",
+        "passed": true,
+        "blockers": [],
+        "diffs": []
+      },
+      {
+        "id": "core_10_split_text_at_exact_anchor_focus_boundary",
+        "category": "core",
+        "passed": true,
+        "blockers": [],
+        "diffs": []
+      },
+      {
+        "id": "core_11_split_text_updates_parent_element_offsets",
+        "category": "core",
+        "passed": true,
+        "blockers": [],
+        "diffs": []
+      },
+      {
+        "id": "core_12_merge_text_forward_and_backward_cross_siblings",
+        "category": "core",
+        "passed": true,
+        "blockers": [],
+        "diffs": []
+      },
+      {
+        "id": "core_13_merge_text_parent_boundary_between_siblings",
+        "category": "core",
+        "passed": true,
+        "blockers": [],
+        "diffs": []
+      },
+      {
+        "id": "core_14_normalize_three_contiguous_text_nodes",
+        "category": "core",
+        "passed": true,
+        "blockers": [],
+        "diffs": []
+      },
+      {
+        "id": "core_15_normalize_empty_text_nodes_leading_middle_trailing",
+        "category": "core",
+        "passed": true,
+        "blockers": [],
+        "diffs": []
+      },
+      {
+        "id": "core_16_remove_node_relocates_anchor_or_focus_separately",
+        "category": "core",
+        "passed": true,
+        "blockers": [],
+        "diffs": []
+      },
+      {
+        "id": "core_17_remove_node_deep_subtree_relocation",
+        "category": "core",
+        "passed": true,
+        "blockers": [],
+        "diffs": []
+      },
+      {
+        "id": "core_18_insert_node_element_offset_shift_rules",
+        "category": "core",
+        "passed": true,
+        "blockers": [],
+        "diffs": []
+      },
+      {
+        "id": "core_19_chained_split_insert_delete_merge_roundtrip",
+        "category": "core",
+        "passed": true,
+        "blockers": [],
+        "diffs": []
+      },
+      {
+        "id": "core_20_multiple_concurrent_selections_heterogeneous",
+        "category": "core",
+        "passed": true,
+        "blockers": [],
+        "diffs": []
+      },
+      {
+        "id": "edge_01_split_text_at_zero_offset",
+        "category": "edge",
+        "passed": true,
+        "blockers": [],
+        "diffs": []
+      },
+      {
+        "id": "edge_02_split_text_at_full_length",
+        "category": "edge",
+        "passed": true,
+        "blockers": [],
+        "diffs": []
+      },
+      {
+        "id": "edge_03_merge_zero_width_cross_boundary_collapses",
+        "category": "edge",
+        "passed": true,
+        "blockers": [],
+        "diffs": []
+      },
+      {
+        "id": "edge_04_normalize_all_empty_text_nodes_only",
+        "category": "edge",
+        "passed": true,
+        "blockers": [],
+        "diffs": []
+      },
+      {
+        "id": "edge_05_normalize_recursive_nested_elements_and_barriers",
+        "category": "edge",
+        "passed": true,
+        "blockers": [],
+        "diffs": []
+      },
+      {
+        "id": "edge_06_normalize_subtree_scoped_only",
+        "category": "edge",
+        "passed": true,
+        "blockers": [],
+        "diffs": []
+      },
+      {
+        "id": "edge_07_delete_data_count_exceeds_remaining_length",
+        "category": "edge",
+        "passed": true,
+        "blockers": [],
+        "diffs": []
+      },
+      {
+        "id": "edge_08_zero_length_insert_and_delete_noops",
+        "category": "edge",
+        "passed": true,
+        "blockers": [],
+        "diffs": []
+      },
+      {
+        "id": "edge_09_replace_data_shrink_equal_grow_sequence",
+        "category": "edge",
+        "passed": true,
+        "blockers": [],
+        "diffs": []
+      },
+      {
+        "id": "edge_10_ancestor_descendant_mixed_endpoints",
+        "category": "edge",
+        "passed": true,
+        "blockers": [],
+        "diffs": []
+      },
+      {
+        "id": "edge_11_remove_node_collapses_spanning_element_selection",
+        "category": "edge",
+        "passed": true,
+        "blockers": [],
+        "diffs": []
+      },
+      {
+        "id": "edge_12_remove_all_children_sequentially",
+        "category": "edge",
+        "passed": true,
+        "blockers": [],
+        "diffs": []
+      },
+      {
+        "id": "edge_13_insert_subtree_extend_split_then_remove",
+        "category": "edge",
+        "passed": true,
+        "blockers": [],
+        "diffs": []
+      },
+      {
+        "id": "edge_14_unicode_cjk_emoji_codepoint_offsets",
+        "category": "edge",
+        "passed": true,
+        "blockers": [],
+        "diffs": []
+      },
+      {
+        "id": "edge_15_double_split_edit_all_three_then_normalize",
+        "category": "edge",
+        "passed": true,
+        "blockers": [],
+        "diffs": []
+      },
+      {
+        "id": "edge_16_interleaved_collapse_extend_and_mutations",
+        "category": "edge",
+        "passed": true,
+        "blockers": [],
+        "diffs": []
+      },
+      {
+        "id": "edge_17_remove_selection_and_recreate_on_new_nodes",
+        "category": "edge",
+        "passed": true,
+        "blockers": [],
+        "diffs": []
+      },
+      {
+        "id": "edge_18_full_rich_text_editor_stress_pipeline",
+        "category": "edge",
+        "passed": true,
+        "blockers": [],
+        "diffs": []
+      },
+      {
+        "id": "legacy_01_static_forward_and_backward_single_text",
+        "category": "legacy",
+        "passed": true,
+        "blockers": [],
+        "diffs": []
+      },
+      {
+        "id": "legacy_02_static_collapsed_caret_at_bounds",
+        "category": "legacy",
+        "passed": true,
+        "blockers": [],
+        "diffs": []
+      },
+      {
+        "id": "legacy_03_static_cross_element_deep_backward",
+        "category": "legacy",
+        "passed": true,
+        "blockers": [],
+        "diffs": []
+      },
+      {
+        "id": "legacy_04_static_element_boundary_offsets_entire_subtree",
+        "category": "legacy",
+        "passed": true,
+        "blockers": [],
+        "diffs": []
+      },
+      {
+        "id": "legacy_05_static_extend_and_collapse_all_modes",
+        "category": "legacy",
+        "passed": true,
+        "blockers": [],
+        "diffs": []
+      },
+      {
+        "id": "legacy_06_empty_root_and_no_selections",
+        "category": "legacy",
+        "passed": true,
+        "blockers": [],
+        "diffs": []
+      }
+    ],
+    "failed_cases": []
+  },
+  "blind_trial_meta": {
+    "order_id": 22794,
+    "bid_id": 99648,
+    "model": "Antigravity Isolated Blind Subagent (Gemini series)",
+    "subagent_id": "7f4bfb8aefb5fce795cbfe725dca9892",
+    "isolated_workspace": "/tmp/blind_trial_22794",
+    "docker_image": "b6-22794:latest",
+    "host_candidate_exit": 0
+  }
+}

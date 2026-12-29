@@ -1,0 +1,157 @@
+--- a/starter/engine.py
++++ b/starter/engine.py
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env python3
+-"""Starter DOM Selection & Range Engine (static baseline; lacks live mutation tracking).
++"""DOM Selection & Range Engine with W3C live mutation tracking.
+ 
+ ClawHunt Order #22794 (Bid #99648 · B6 Feature Implementation · Browser Engine · Expert).
+ Pure Python 3.12 standard library only.
+@@ -10,7 +10,7 @@
+ import json
+ import sys
+ from dataclasses import dataclass, field
+-from typing import Any, Dict, List, Optional, Tuple
++from typing import Any, Callable, Dict, List, Optional, Set, Tuple
+ 
+ 
+ @dataclass
+@@ -258,7 +258,24 @@
+     def remove_selection(self, sel_id: str) -> None:
+         self.selections.pop(sel_id, None)
+ 
+-    # --- DOM mutation operations (TODO: live-update all active selections!) ---
++    # --- Live endpoint update helpers ---
++
++    def _update_endpoints(
++        self, transform: Callable[[str, int], Tuple[str, int]]
++    ) -> None:
++        """Apply a monotonic boundary-point transform independently to both endpoints of every selection."""
++        for sel in self.selections.values():
++            sel.anchor_node, sel.anchor_offset = transform(sel.anchor_node, sel.anchor_offset)
++            sel.focus_node, sel.focus_offset = transform(sel.focus_node, sel.focus_offset)
++
++    def _validate_new_subtree_ids(self, node: Node, seen: Set[str]) -> None:
++        if node.node_id in self.nodes or node.node_id in seen:
++            raise ValueError(f"Duplicate node id: {node.node_id}")
++        seen.add(node.node_id)
++        for child in node.children:
++            self._validate_new_subtree_ids(child, seen)
++
++    # --- DOM mutation operations (W3C DOM live Range / Selection tracking) ---
+ 
+     def replace_data(self, node_id: str, offset: int, count: int, text: str) -> None:
+         node = self.get_node(node_id)
+@@ -267,7 +284,18 @@
+         if offset < 0 or offset > len(node.text) or count < 0:
+             raise ValueError(f"Invalid replace_data range ({offset}, {count}) on '{node_id}'")
+         eff_count = min(count, len(node.text) - offset)
+-        node.text = node.text[:offset] + text + node.text[offset + eff_count :]
++        end_del = offset + eff_count
++        delta = len(text) - eff_count
++        node.text = node.text[:offset] + text + node.text[end_del:]
++
++        def _transform(bp_node: str, bp_offset: int) -> Tuple[str, int]:
++            if bp_node != node_id or bp_offset <= offset:
++                return bp_node, bp_offset
++            if bp_offset <= end_del:
++                return bp_node, offset
++            return bp_node, bp_offset + delta
++
++        self._update_endpoints(_transform)
+ 
+     def insert_data(self, node_id: str, offset: int, text: str) -> None:
+         self.replace_data(node_id, offset, 0, text)
+@@ -286,12 +314,24 @@
+         if not new_id or new_id in self.nodes:
+             raise ValueError(f"Invalid or duplicate new_id: {new_id}")
+         parent = node.parent
++        parent_id = parent.node_id
+         old_idx = parent.children.index(node)
+         right_text = node.text[offset:]
+         node.text = node.text[:offset]
+         new_node = Node(node_id=new_id, node_type="text", text=right_text, parent=parent)
+         parent.children.insert(old_idx + 1, new_node)
+         self.nodes[new_id] = new_node
++
++        def _transform(bp_node: str, bp_offset: int) -> Tuple[str, int]:
++            if bp_node == node_id:
++                if bp_offset > offset:
++                    return new_id, bp_offset - offset
++                return bp_node, bp_offset
++            if bp_node == parent_id and bp_offset > old_idx:
++                return bp_node, bp_offset + 1
++            return bp_node, bp_offset
++
++        self._update_endpoints(_transform)
+ 
+     def merge_text(self, left_id: str, right_id: str) -> None:
+         left = self.get_node(left_id)
+@@ -301,14 +341,28 @@
+         if left.parent is None or left.parent is not right.parent:
+             raise ValueError(f"merge_text nodes must share a parent: {left_id}, {right_id}")
+         parent = left.parent
++        parent_id = parent.node_id
+         left_idx = parent.children.index(left)
+         right_idx = parent.children.index(right)
+         if right_idx != left_idx + 1:
+             raise ValueError(f"merge_text nodes must be adjacent siblings: {left_id}, {right_id}")
++        left_len = len(left.text)
+         left.text = left.text + right.text
+         parent.children.pop(right_idx)
+         right.parent = None
+         self.nodes.pop(right_id, None)
++
++        def _transform(bp_node: str, bp_offset: int) -> Tuple[str, int]:
++            if bp_node == right_id:
++                return left_id, left_len + bp_offset
++            if bp_node == parent_id:
++                if bp_offset == right_idx:
++                    return left_id, left_len
++                if bp_offset > right_idx:
++                    return bp_node, bp_offset - 1
++            return bp_node, bp_offset
++
++        self._update_endpoints(_transform)
+ 
+     def insert_node(self, parent_id: str, index: int, node_spec: Dict[str, Any]) -> None:
+         parent = self.get_node(parent_id)
+@@ -317,19 +371,37 @@
+         if index < 0 or index > len(parent.children):
+             raise ValueError(f"insert_node index {index} out of bounds for '{parent_id}'")
+         new_node = _parse_node(node_spec)
++        self._validate_new_subtree_ids(new_node, set())
+         self._register_subtree(new_node)
+         new_node.parent = parent
+         parent.children.insert(index, new_node)
++
++        def _transform(bp_node: str, bp_offset: int) -> Tuple[str, int]:
++            if bp_node == parent_id and bp_offset > index:
++                return bp_node, bp_offset + 1
++            return bp_node, bp_offset
++
++        self._update_endpoints(_transform)
+ 
+     def remove_node(self, node_id: str) -> None:
+         node = self.get_node(node_id)
+         if node.parent is None:
+             raise ValueError(f"Cannot remove root node: {node_id}")
+         parent = node.parent
++        parent_id = parent.node_id
+         old_idx = parent.children.index(node)
+         parent.children.pop(old_idx)
+         node.parent = None
+-        self._unregister_subtree(node)
++        removed_ids: Set[str] = set(self._unregister_subtree(node))
++
++        def _transform(bp_node: str, bp_offset: int) -> Tuple[str, int]:
++            if bp_node in removed_ids:
++                return parent_id, old_idx
++            if bp_node == parent_id and bp_offset > old_idx:
++                return bp_node, bp_offset - 1
++            return bp_node, bp_offset
++
++        self._update_endpoints(_transform)
+ 
+     def normalize(self, node_id: Optional[str] = None) -> None:
+         target = self.root if node_id is None else self.get_node(node_id)

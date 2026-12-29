@@ -1,0 +1,75 @@
+{
+  "description": "10 targeted semantic mutants injected into solution/engine.py (including direction-inversion, endpoint-loss, boundary-affinity, and empty-node mutants) to prove 10/10 mutation kill rate.",
+  "mutants": [
+    {
+      "id": "M01_direction_inversion_normalize_anchor_focus",
+      "category": "direction_inversion",
+      "description": "Silently invert backward selections to forward by projecting anchor/focus into ordered start/end during mutation",
+      "find": "            sel.anchor_node, sel.anchor_offset = new_a\n            sel.focus_node, sel.focus_offset = new_f",
+      "replace": "            if self.compare_points(new_a[0], new_a[1], new_f[0], new_f[1]) > 0:\n                new_a, new_f = new_f, new_a\n            sel.anchor_node, sel.anchor_offset = new_a\n            sel.focus_node, sel.focus_offset = new_f"
+    },
+    {
+      "id": "M02_endpoint_loss_skip_focus_update",
+      "category": "endpoint_loss",
+      "description": "Drop live focus endpoint updates during DOM mutations, causing endpoint loss and dangling/stale focus pointers",
+      "find": "            sel.focus_node, sel.focus_offset = new_f",
+      "replace": "            pass"
+    },
+    {
+      "id": "M03_endpoint_loss_remove_misses_deep_descendants",
+      "category": "endpoint_loss",
+      "description": "Only relocate endpoints on the removed node itself, losing endpoints on deep descendants inside a removed subtree",
+      "find": "            if bp_node in removed_ids:",
+      "replace": "            if bp_node == node_id:"
+    },
+    {
+      "id": "M04_insert_shifts_at_exact_offset",
+      "category": "boundary_affinity",
+      "description": "Violate left boundary affinity on insert_data by shifting endpoints sitting at bp_offset == offset",
+      "find": "            elif bp_offset > offset + eff_count:",
+      "replace": "            elif bp_offset >= offset + eff_count:"
+    },
+    {
+      "id": "M05_replace_data_misses_end_clamp",
+      "category": "boundary_affinity",
+      "description": "Fail to clamp bp_offset == offset + eff_count to offset during delete_data/replace_data",
+      "find": "            if offset < bp_offset <= offset + eff_count:",
+      "replace": "            if offset < bp_offset < offset + eff_count:"
+    },
+    {
+      "id": "M06_split_moves_boundary_offset",
+      "category": "boundary_affinity",
+      "description": "Violate split_text left boundary affinity by moving bp_offset == split_offset into new right node",
+      "find": "            if bp_node == node_id and bp_offset > split_offset:",
+      "replace": "            if bp_node == node_id and bp_offset >= split_offset:"
+    },
+    {
+      "id": "M07_split_misses_immediate_after_parent_offset",
+      "category": "parent_index",
+      "description": "Fail to shift parent element offset == old_idx + 1 during split_text (leaves endpoint between split halves)",
+      "find": "            if bp_node == parent_id and bp_offset > old_idx:",
+      "replace": "            if bp_node == parent_id and bp_offset > old_idx + 1:"
+    },
+    {
+      "id": "M08_merge_omits_between_parent_remap",
+      "category": "boundary_affinity",
+      "description": "Fail to remap inter-sibling parent boundary (parent_id, right_idx) to (left_id, left_len) during merge_text",
+      "find": "                if bp_offset == right_idx:\n                    return left_id, left_len",
+      "replace": "                if bp_offset == right_idx:\n                    return parent_id, bp_offset"
+    },
+    {
+      "id": "M09_merge_omits_left_len_shift",
+      "category": "offset_shift",
+      "description": "Drop left_len shift when remapping right_id text endpoints onto left_id during merge_text",
+      "find": "                return left_id, left_len + bp_offset",
+      "replace": "                return left_id, bp_offset"
+    },
+    {
+      "id": "M10_normalize_skips_leading_empty_removal",
+      "category": "empty_text_node",
+      "description": "Skip removing empty text nodes during normalize",
+      "find": "            elif len(child.text) == 0:",
+      "replace": "            elif False:"
+    }
+  ]
+}

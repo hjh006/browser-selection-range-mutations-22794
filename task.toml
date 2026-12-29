@@ -1,0 +1,36 @@
+version = "1.0"
+
+[metadata]
+id = "browser-selection-range-mutations-22794"
+order_id = 22794
+bid_id = 99648
+title = "Maintain DOM Selection Direction & Live Anchor/Focus Range Consistency Across Text Split, Insert, Delete, Replace, Merge/Normalize & Tree Removals"
+category = "feature-implementation"
+domain = "browser-engine"
+difficulty = "expert"
+language = "python"
+python_min_version = "3.12"
+stdlib_only = true
+tags = [
+  "browser-engine",
+  "dom-selection",
+  "live-range",
+  "anchor-focus-direction",
+  "text-split-merge-normalize",
+  "boundary-affinity",
+  "feature-implementation"
+]
+
+[verifier]
+timeout_sec = 120.0
+entrypoint = "tests/test.sh"
+
+[agent]
+timeout_sec = 900.0
+
+[environment]
+build_timeout_sec = 300.0
+cpus = 2
+memory_mb = 2048
+storage_mb = 2048
+network = false

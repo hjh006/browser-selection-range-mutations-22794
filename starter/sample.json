@@ -1,0 +1,55 @@
+{
+  "tree": {
+    "id": "root",
+    "type": "element",
+    "tag": "div",
+    "children": [
+      {
+        "id": "p1",
+        "type": "element",
+        "tag": "p",
+        "children": [
+          {"id": "t1", "type": "text", "text": "Hello "},
+          {
+            "id": "b1",
+            "type": "element",
+            "tag": "b",
+            "children": [
+              {"id": "t2", "type": "text", "text": "DOM"}
+            ]
+          },
+          {"id": "t3", "type": "text", "text": " Selection!"}
+        ]
+      }
+    ]
+  },
+  "selections": [
+    {
+      "id": "fwd",
+      "anchor_node": "t1",
+      "anchor_offset": 0,
+      "focus_node": "t2",
+      "focus_offset": 3
+    },
+    {
+      "id": "bwd",
+      "anchor_node": "t3",
+      "anchor_offset": 10,
+      "focus_node": "t2",
+      "focus_offset": 0
+    }
+  ],
+  "operations": [
+    {
+      "op": "extend_selection",
+      "id": "fwd",
+      "focus_node": "t3",
+      "focus_offset": 10
+    },
+    {
+      "op": "collapse_selection",
+      "id": "bwd",
+      "to": "start"
+    }
+  ]
+}

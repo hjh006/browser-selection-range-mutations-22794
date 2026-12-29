@@ -1,0 +1,203 @@
+--- starter/engine.py	2026-12-29 08:27:33.995786151 +0000
++++ solution/engine.py	2026-12-29 08:30:22.375881075 +0000
+@@ -1,8 +1,8 @@
+ #!/usr/bin/env python3
+-"""Starter DOM Selection & Range Engine (static baseline; lacks live mutation tracking).
++"""Deterministic DOM Live Range & Directional Selection Mutation Engine.
+ 
+-ClawHunt Order #22794 (Bid #99648 · B6 Feature Implementation · Browser Engine · Expert).
+-Pure Python 3.12 standard library only.
++Reference implementation for ClawHunt Order #22794 (Bid #99648 · B6 Feature
++Implementation · Browser Engine · Expert). Pure Python 3.12 standard library only.
+ """
+ from __future__ import annotations
+ 
+@@ -10,7 +10,7 @@
+ import json
+ import sys
+ from dataclasses import dataclass, field
+-from typing import Any, Dict, List, Optional, Tuple
++from typing import Any, Callable, Dict, List, Optional, Set, Tuple
+ 
+ 
+ @dataclass
+@@ -38,7 +38,7 @@
+ 
+ 
+ class Document:
+-    """In-memory DOM tree with named directional Selections."""
++    """In-memory DOM tree with live W3C directional Selections & Ranges."""
+ 
+     def __init__(self, root: Node) -> None:
+         self.root: Node = root
+@@ -155,22 +155,8 @@
+         return "".join(chunks)
+ 
+     def snapshot_selection(self, sel: Selection) -> Dict[str, Any]:
+-        if sel.anchor_node not in self.nodes or sel.focus_node not in self.nodes:
+-            collapsed = (sel.anchor_node == sel.focus_node and sel.anchor_offset == sel.focus_offset)
+-            return {
+-                "id": sel.sel_id,
+-                "anchor_node": sel.anchor_node,
+-                "anchor_offset": sel.anchor_offset,
+-                "focus_node": sel.focus_node,
+-                "focus_offset": sel.focus_offset,
+-                "start_node": sel.anchor_node,
+-                "start_offset": sel.anchor_offset,
+-                "end_node": sel.focus_node,
+-                "end_offset": sel.focus_offset,
+-                "direction": "none" if collapsed else "forward",
+-                "is_collapsed": collapsed,
+-                "selected_text": "",
+-            }
++        self.validate_point(sel.anchor_node, sel.anchor_offset)
++        self.validate_point(sel.focus_node, sel.focus_offset)
+ 
+         cmp_val = self.compare_points(
+             sel.anchor_node, sel.anchor_offset, sel.focus_node, sel.focus_offset
+@@ -209,6 +195,89 @@
+             for sid in sorted(self.selections.keys())
+         }
+ 
++    # --- Live boundary-point adjustment hooks (W3C DOM §4.2.4, §4.4, §4.10, §4.11) ---
++
++    def _update_all_endpoints(
++        self, transform: Callable[[str, int], Tuple[str, int]]
++    ) -> None:
++        """Apply a monotonic boundary-point transform independently to anchor & focus."""
++        for sel in self.selections.values():
++            new_a = transform(sel.anchor_node, sel.anchor_offset)
++            new_f = transform(sel.focus_node, sel.focus_offset)
++            sel.anchor_node, sel.anchor_offset = new_a
++            sel.focus_node, sel.focus_offset = new_f
++
++    def _on_replace_data(
++        self, node_id: str, offset: int, eff_count: int, insert_len: int
++    ) -> None:
++        """W3C DOM §4.10 CharacterData.replaceData live range adjustment."""
++
++        def _adjust(bp_node: str, bp_offset: int) -> Tuple[str, int]:
++            if bp_node != node_id:
++                return bp_node, bp_offset
++            if offset < bp_offset <= offset + eff_count:
++                return bp_node, offset
++            elif bp_offset > offset + eff_count:
++                return bp_node, bp_offset + insert_len - eff_count
++            return bp_node, bp_offset
++
++        self._update_all_endpoints(_adjust)
++
++    def _on_split_text(
++        self, node_id: str, parent_id: str, old_idx: int, split_offset: int, new_id: str
++    ) -> None:
++        """W3C DOM §4.11 Text.splitText live range adjustment."""
++
++        def _adjust(bp_node: str, bp_offset: int) -> Tuple[str, int]:
++            if bp_node == node_id and bp_offset > split_offset:
++                return new_id, bp_offset - split_offset
++            if bp_node == parent_id and bp_offset > old_idx:
++                return parent_id, bp_offset + 1
++            return bp_node, bp_offset
++
++        self._update_all_endpoints(_adjust)
++
++    def _on_merge_text(
++        self, left_id: str, right_id: str, parent_id: str, right_idx: int, left_len: int
++    ) -> None:
++        """W3C DOM §4.4 contiguous text merge live range adjustment."""
++
++        def _adjust(bp_node: str, bp_offset: int) -> Tuple[str, int]:
++            if bp_node == right_id:
++                return left_id, left_len + bp_offset
++            if bp_node == parent_id:
++                if bp_offset == right_idx:
++                    return left_id, left_len
++                if bp_offset > right_idx:
++                    return parent_id, bp_offset - 1
++            return bp_node, bp_offset
++
++        self._update_all_endpoints(_adjust)
++
++    def _on_insert_node(self, parent_id: str, index: int) -> None:
++        """W3C DOM §4.2.4 Node insert live range adjustment."""
++
++        def _adjust(bp_node: str, bp_offset: int) -> Tuple[str, int]:
++            if bp_node == parent_id and bp_offset > index:
++                return parent_id, bp_offset + 1
++            return bp_node, bp_offset
++
++        self._update_all_endpoints(_adjust)
++
++    def _on_remove_node(
++        self, node_id: str, parent_id: str, old_idx: int, removed_ids: Set[str]
++    ) -> None:
++        """W3C DOM §4.2.4 Node remove live range adjustment."""
++
++        def _adjust(bp_node: str, bp_offset: int) -> Tuple[str, int]:
++            if bp_node in removed_ids:
++                return parent_id, old_idx
++            if bp_node == parent_id and bp_offset > old_idx:
++                return parent_id, bp_offset - 1
++            return bp_node, bp_offset
++
++        self._update_all_endpoints(_adjust)
++
+     # --- Static selection operations ---
+ 
+     def set_selection(
+@@ -258,7 +327,7 @@
+     def remove_selection(self, sel_id: str) -> None:
+         self.selections.pop(sel_id, None)
+ 
+-    # --- DOM mutation operations (TODO: live-update all active selections!) ---
++    # --- Live-tracked DOM mutation operations ---
+ 
+     def replace_data(self, node_id: str, offset: int, count: int, text: str) -> None:
+         node = self.get_node(node_id)
+@@ -268,6 +337,7 @@
+             raise ValueError(f"Invalid replace_data range ({offset}, {count}) on '{node_id}'")
+         eff_count = min(count, len(node.text) - offset)
+         node.text = node.text[:offset] + text + node.text[offset + eff_count :]
++        self._on_replace_data(node_id, offset, eff_count, len(text))
+ 
+     def insert_data(self, node_id: str, offset: int, text: str) -> None:
+         self.replace_data(node_id, offset, 0, text)
+@@ -292,6 +362,7 @@
+         new_node = Node(node_id=new_id, node_type="text", text=right_text, parent=parent)
+         parent.children.insert(old_idx + 1, new_node)
+         self.nodes[new_id] = new_node
++        self._on_split_text(node_id, parent.node_id, old_idx, offset, new_id)
+ 
+     def merge_text(self, left_id: str, right_id: str) -> None:
+         left = self.get_node(left_id)
+@@ -305,10 +376,12 @@
+         right_idx = parent.children.index(right)
+         if right_idx != left_idx + 1:
+             raise ValueError(f"merge_text nodes must be adjacent siblings: {left_id}, {right_id}")
++        left_len = len(left.text)
+         left.text = left.text + right.text
+         parent.children.pop(right_idx)
+         right.parent = None
+         self.nodes.pop(right_id, None)
++        self._on_merge_text(left_id, right_id, parent.node_id, right_idx, left_len)
+ 
+     def insert_node(self, parent_id: str, index: int, node_spec: Dict[str, Any]) -> None:
+         parent = self.get_node(parent_id)
+@@ -320,6 +393,7 @@
+         self._register_subtree(new_node)
+         new_node.parent = parent
+         parent.children.insert(index, new_node)
++        self._on_insert_node(parent_id, index)
+ 
+     def remove_node(self, node_id: str) -> None:
+         node = self.get_node(node_id)
+@@ -329,7 +403,8 @@
+         old_idx = parent.children.index(node)
+         parent.children.pop(old_idx)
+         node.parent = None
+-        self._unregister_subtree(node)
++        removed_ids = set(self._unregister_subtree(node))
++        self._on_remove_node(node_id, parent.node_id, old_idx, removed_ids)
+ 
+     def normalize(self, node_id: Optional[str] = None) -> None:
+         target = self.root if node_id is None else self.get_node(node_id)

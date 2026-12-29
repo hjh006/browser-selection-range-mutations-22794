@@ -1,0 +1,13 @@
+test_01_cli_sample_invocation (test_base.TestBaselineSmoke.test_01_cli_sample_invocation) ... ok
+test_02_static_forward_selection_single_text (test_base.TestBaselineSmoke.test_02_static_forward_selection_single_text) ... ok
+test_03_static_backward_selection_single_text (test_base.TestBaselineSmoke.test_03_static_backward_selection_single_text) ... ok
+test_04_static_collapsed_selection (test_base.TestBaselineSmoke.test_04_static_collapsed_selection) ... ok
+test_05_static_cross_element_backward_selection (test_base.TestBaselineSmoke.test_05_static_cross_element_backward_selection) ... ok
+test_06_static_element_boundary_offsets (test_base.TestBaselineSmoke.test_06_static_element_boundary_offsets) ... ok
+test_07_extend_and_collapse_operations (test_base.TestBaselineSmoke.test_07_extend_and_collapse_operations) ... ok
+test_08_empty_document_and_remove_selection (test_base.TestBaselineSmoke.test_08_empty_document_and_remove_selection) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.190s
+
+OK

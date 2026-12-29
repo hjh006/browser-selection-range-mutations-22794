@@ -1,0 +1,728 @@
+{
+  "task_id": "browser-selection-range-mutations-22794",
+  "order_id": 22794,
+  "bid_id": 99648,
+  "environment": {
+    "python_version": "3.12.16",
+    "platform": "Linux-6.18.65-x86_64-with-glibc2.39",
+    "executable": "/opt/pyenv/versions/3.12.16/bin/python3"
+  },
+  "overall_passed": true,
+  "starter_control": {
+    "baseline_8_passed": true,
+    "hidden_passed": false,
+    "cases_passed": 8,
+    "cases_total": 44,
+    "by_category": {
+      "core": {
+        "passed": 0,
+        "total": 20
+      },
+      "edge": {
+        "passed": 2,
+        "total": 18
+      },
+      "legacy": {
+        "passed": 6,
+        "total": 6
+      }
+    },
+    "blocker_count": 795,
+    "rubric": {
+      "functional_correctness": 0.0,
+      "boundary_and_regression": 0.3778,
+      "code_quality": 1.0,
+      "test_quality": 0.2,
+      "modification_scope": 0.75,
+      "code_style": 1.0,
+      "weighted_total": 0.3431,
+      "weighted_total_100": 34.31
+    },
+    "first_failing_case": {
+      "id": "core_01_bid99648_canonical_abcd_split2_fwd_and_bwd",
+      "category": "core",
+      "input": {
+        "tree": {
+          "id": "root",
+          "type": "element",
+          "tag": "div",
+          "children": [
+            {
+              "id": "left",
+              "type": "text",
+              "text": "abcd"
+            }
+          ]
+        },
+        "selections": [
+          {
+            "id": "fwd",
+            "anchor_node": "left",
+            "anchor_offset": 1,
+            "focus_node": "left",
+            "focus_offset": 3
+          },
+          {
+            "id": "bwd",
+            "anchor_node": "left",
+            "anchor_offset": 3,
+            "focus_node": "left",
+            "focus_offset": 1
+          }
+        ],
+        "operations": [
+          {
+            "op": "split_text",
+            "node_id": "left",
+            "offset": 2,
+            "new_id": "right"
+          }
+        ]
+      },
+      "raw_output": {
+        "status": "ok",
+        "tree": {
+          "id": "root",
+          "type": "element",
+          "tag": "div",
+          "children": [
+            {
+              "id": "left",
+              "type": "text",
+              "text": "ab"
+            },
+            {
+              "id": "right",
+              "type": "text",
+              "text": "cd"
+            }
+          ]
+        },
+        "text_content": "abcd",
+        "selections": {
+          "bwd": {
+            "id": "bwd",
+            "anchor_node": "left",
+            "anchor_offset": 3,
+            "focus_node": "left",
+            "focus_offset": 1,
+            "start_node": "left",
+            "start_offset": 1,
+            "end_node": "left",
+            "end_offset": 3,
+            "direction": "backward",
+            "is_collapsed": false,
+            "selected_text": "b"
+          },
+          "fwd": {
+            "id": "fwd",
+            "anchor_node": "left",
+            "anchor_offset": 1,
+            "focus_node": "left",
+            "focus_offset": 3,
+            "start_node": "left",
+            "start_offset": 1,
+            "end_node": "left",
+            "end_offset": 3,
+            "direction": "forward",
+            "is_collapsed": false,
+            "selected_text": "b"
+          }
+        },
+        "steps": [
+          {
+            "step": 0,
+            "op": "split_text",
+            "selections": {
+              "bwd": {
+                "id": "bwd",
+                "anchor_node": "left",
+                "anchor_offset": 3,
+                "focus_node": "left",
+                "focus_offset": 1,
+                "start_node": "left",
+                "start_offset": 1,
+                "end_node": "left",
+                "end_offset": 3,
+                "direction": "backward",
+                "is_collapsed": false,
+                "selected_text": "b"
+              },
+              "fwd": {
+                "id": "fwd",
+                "anchor_node": "left",
+                "anchor_offset": 1,
+                "focus_node": "left",
+                "focus_offset": 3,
+                "start_node": "left",
+                "start_offset": 1,
+                "end_node": "left",
+                "end_offset": 3,
+                "direction": "forward",
+                "is_collapsed": false,
+                "selected_text": "b"
+              }
+            }
+          }
+        ]
+      },
+      "blockers": [
+        "B2_DANGLING_OR_OOB_ENDPOINT:bwd_anchor_oob(left:3/2)",
+        "B2_DANGLING_OR_OOB_ENDPOINT:bwd_end_oob(left:3/2)",
+        "B2_DANGLING_OR_OOB_ENDPOINT:fwd_focus_oob(left:3/2)",
+        "B2_DANGLING_OR_OOB_ENDPOINT:fwd_end_oob(left:3/2)",
+        "B5_SPLIT_MERGE_NORMALIZE:step_0_split_altered_selection_bwd",
+        "B5_SPLIT_MERGE_NORMALIZE:step_0_split_altered_selection_fwd",
+        "B5_SPLIT_MERGE_NORMALIZE:final_bwd_anchor_node",
+        "B5_SPLIT_MERGE_NORMALIZE:final_bwd_anchor_offset"
+      ],
+      "diffs": [
+        "sel[bwd].anchor_node: got='left' exp='right'",
+        "sel[bwd].anchor_offset: got=3 exp=1",
+        "sel[bwd].end_node: got='left' exp='right'",
+        "sel[bwd].end_offset: got=3 exp=1",
+        "sel[bwd].selected_text: got='b' exp='bc'",
+        "sel[fwd].focus_node: got='left' exp='right'",
+        "sel[fwd].focus_offset: got=3 exp=1",
+        "sel[fwd].end_node: got='left' exp='right'"
+      ]
+    },
+    "per_case_diffs": [
+      {
+        "id": "core_01_bid99648_canonical_abcd_split2_fwd_and_bwd",
+        "category": "core",
+        "passed": false,
+        "diffs": [
+          "sel[bwd].anchor_node: got='left' exp='right'",
+          "sel[bwd].anchor_offset: got=3 exp=1",
+          "sel[bwd].end_node: got='left' exp='right'",
+          "sel[bwd].end_offset: got=3 exp=1"
+        ]
+      },
+      {
+        "id": "core_02_insert_data_inside_forward_selection",
+        "category": "core",
+        "passed": false,
+        "diffs": [
+          "sel[s1].focus_offset: got=9 exp=13",
+          "sel[s1].end_offset: got=9 exp=13",
+          "sel[s1].selected_text: got='llo DOM' exp='llo DOM wor'",
+          "step[0](insert_data).s1.focus_offset: got=9 exp=13"
+        ]
+      },
+      {
+        "id": "core_03_insert_data_inside_backward_selection",
+        "category": "core",
+        "passed": false,
+        "diffs": [
+          "sel[bwd].anchor_offset: got=9 exp=16",
+          "sel[bwd].focus_offset: got=2 exp=5",
+          "sel[bwd].start_offset: got=2 exp=5",
+          "sel[bwd].end_offset: got=9 exp=16"
+        ]
+      },
+      {
+        "id": "core_04_insert_data_exact_boundary_affinity",
+        "category": "core",
+        "passed": false,
+        "diffs": [
+          "sel[at_focus_bwd].anchor_offset: got=5 exp=8",
+          "sel[at_focus_bwd].end_offset: got=5 exp=8",
+          "sel[at_focus_bwd].selected_text: got='XYZ' exp='XYZcde'",
+          "sel[at_start_fwd].focus_offset: got=5 exp=8"
+        ]
+      },
+      {
+        "id": "core_05_delete_data_middle_forward_and_backward",
+        "category": "core",
+        "passed": false,
+        "diffs": [
+          "sel[bwd].anchor_offset: got=9 exp=5",
+          "sel[bwd].end_offset: got=9 exp=5",
+          "sel[bwd].selected_text: got='12789' exp='1278'",
+          "sel[fwd].focus_offset: got=9 exp=5"
+        ]
+      },
+      {
+        "id": "core_06_delete_data_partial_overlap_start_and_end",
+        "category": "core",
+        "passed": false,
+        "diffs": [
+          "sel[overlap_end_bwd].anchor_offset: got=6 exp=2",
+          "sel[overlap_end_bwd].end_offset: got=6 exp=2",
+          "sel[overlap_end_bwd].selected_text: got='eij' exp='e'",
+          "sel[overlap_end_fwd].focus_offset: got=6 exp=2"
+        ]
+      },
+      {
+        "id": "core_07_delete_data_exact_and_superset_collapse",
+        "category": "core",
+        "passed": false,
+        "diffs": [
+          "sel[exact_bwd].anchor_offset: got=6 exp=2",
+          "sel[exact_bwd].end_offset: got=6 exp=2",
+          "sel[exact_bwd].direction: got='backward' exp='none'",
+          "sel[exact_bwd].is_collapsed: got=False exp=True"
+        ]
+      },
+      {
+        "id": "core_08_replace_data_atomic_preserves_backward",
+        "category": "core",
+        "passed": false,
+        "diffs": [
+          "sel[bwd_collapse].anchor_offset: got=4 exp=2",
+          "sel[bwd_collapse].end_offset: got=4 exp=2",
+          "sel[bwd_collapse].direction: got='backward' exp='none'",
+          "sel[bwd_collapse].is_collapsed: got=False exp=True"
+        ]
+      },
+      {
+        "id": "core_09_replace_data_endpoint_at_offset_plus_count",
+        "category": "core",
+        "passed": false,
+        "diffs": [
+          "sel[at_del_end_bwd].anchor_offset: got=5 exp=7",
+          "sel[at_del_end_bwd].focus_offset: got=4 exp=2",
+          "sel[at_del_end_bwd].start_offset: got=4 exp=2",
+          "sel[at_del_end_bwd].end_offset: got=5 exp=7"
+        ]
+      },
+      {
+        "id": "core_10_split_text_at_exact_anchor_focus_boundary",
+        "category": "core",
+        "passed": false,
+        "diffs": [
+          "sel[bwd_focus_at_split].anchor_node: got='t1' exp='t2'",
+          "sel[bwd_focus_at_split].anchor_offset: got=7 exp=3",
+          "sel[bwd_focus_at_split].end_node: got='t1' exp='t2'",
+          "sel[bwd_focus_at_split].end_offset: got=7 exp=3"
+        ]
+      },
+      {
+        "id": "core_11_split_text_updates_parent_element_offsets",
+        "category": "core",
+        "passed": false,
+        "diffs": [
+          "sel[after_t1].anchor_offset: got=2 exp=3",
+          "sel[after_t1].focus_offset: got=3 exp=4",
+          "sel[after_t1].start_offset: got=2 exp=3",
+          "sel[after_t1].end_offset: got=3 exp=4"
+        ]
+      },
+      {
+        "id": "core_12_merge_text_forward_and_backward_cross_siblings",
+        "category": "core",
+        "passed": false,
+        "diffs": [
+          "sel[after_t2].anchor_offset: got=2 exp=1",
+          "sel[after_t2].focus_offset: got=3 exp=2",
+          "sel[after_t2].start_offset: got=2 exp=1",
+          "sel[after_t2].end_offset: got=3 exp=2"
+        ]
+      },
+      {
+        "id": "core_13_merge_text_parent_boundary_between_siblings",
+        "category": "core",
+        "passed": false,
+        "diffs": [
+          "sel[both_nodes].focus_offset: got=3 exp=2",
+          "sel[both_nodes].end_offset: got=3 exp=2",
+          "sel[both_nodes].selected_text: got='hello worldY' exp='hello world'",
+          "sel[caret_between].anchor_node: got='root' exp='t1'"
+        ]
+      },
+      {
+        "id": "core_14_normalize_three_contiguous_text_nodes",
+        "category": "core",
+        "passed": false,
+        "diffs": [
+          "sel[between_2_3].anchor_node: got='root' exp='t1'",
+          "sel[between_2_3].anchor_offset: got=2 exp=5",
+          "sel[between_2_3].focus_offset: got=3 exp=1",
+          "sel[between_2_3].start_node: got='root' exp='t1'"
+        ]
+      },
+      {
+        "id": "core_15_normalize_empty_text_nodes_leading_middle_trailing",
+        "category": "core",
+        "passed": false,
+        "diffs": [
+          "sel[bwd_t2_to_e0].anchor_node: got='t2' exp='t1'",
+          "sel[bwd_t2_to_e0].anchor_offset: got=1 exp=3",
+          "sel[bwd_t2_to_e0].focus_node: got='e0' exp='root'",
+          "sel[bwd_t2_to_e0].start_node: got='t2' exp='root'"
+        ]
+      },
+      {
+        "id": "core_16_remove_node_relocates_anchor_or_focus_separately",
+        "category": "core",
+        "passed": false,
+        "diffs": [
+          "sel[bwd_anchor_removed].anchor_node: got='t1' exp='root'",
+          "sel[bwd_anchor_removed].anchor_offset: got=3 exp=1",
+          "sel[bwd_anchor_removed].start_node: got='t1' exp='t0'",
+          "sel[bwd_anchor_removed].start_offset: got=3 exp=1"
+        ]
+      },
+      {
+        "id": "core_17_remove_node_deep_subtree_relocation",
+        "category": "core",
+        "passed": false,
+        "diffs": [
+          "sel[both_inside_bwd].anchor_node: got='deep2' exp='root'",
+          "sel[both_inside_bwd].anchor_offset: got=2 exp=1",
+          "sel[both_inside_bwd].focus_node: got='deep1' exp='root'",
+          "sel[both_inside_bwd].start_node: got='deep2' exp='root'"
+        ]
+      },
+      {
+        "id": "core_18_insert_node_element_offset_shift_rules",
+        "category": "core",
+        "passed": false,
+        "diffs": [
+          "sel[starts_at_idx_fwd].focus_offset: got=2 exp=3",
+          "sel[starts_at_idx_fwd].end_offset: got=2 exp=3",
+          "sel[starts_at_idx_fwd].selected_text: got='NEW' exp='NEWB'",
+          "sel[strictly_after_bwd].anchor_offset: got=3 exp=4"
+        ]
+      },
+      {
+        "id": "core_19_chained_split_insert_delete_merge_roundtrip",
+        "category": "core",
+        "passed": false,
+        "diffs": [
+          "sel[bwd].anchor_offset: got=14 exp=13",
+          "sel[bwd].focus_offset: got=2 exp=1",
+          "sel[bwd].start_offset: got=2 exp=1",
+          "sel[bwd].end_offset: got=14 exp=13"
+        ]
+      },
+      {
+        "id": "core_20_multiple_concurrent_selections_heterogeneous",
+        "category": "core",
+        "passed": false,
+        "diffs": [
+          "sel[s2_bwd].anchor_offset: got=5 exp=1",
+          "sel[s2_bwd].end_offset: got=5 exp=1",
+          "sel[s2_bwd].selected_text: got='llo Bold_MIDText DOM' exp='llo Bold_MIDText '",
+          "sel[s3_in_b].anchor_offset: got=7 exp=11"
+        ]
+      },
+      {
+        "id": "edge_01_split_text_at_zero_offset",
+        "category": "edge",
+        "passed": false,
+        "diffs": [
+          "sel[bwd_three_to_zero].anchor_node: got='t1' exp='t2'",
+          "sel[bwd_three_to_zero].end_node: got='t1' exp='t2'",
+          "sel[bwd_three_to_zero].selected_text: got='' exp='abc'",
+          "sel[elem_wrap].focus_offset: got=1 exp=2"
+        ]
+      },
+      {
+        "id": "edge_02_split_text_at_full_length",
+        "category": "edge",
+        "passed": false,
+        "diffs": [
+          "sel[elem_t1].focus_offset: got=1 exp=2",
+          "sel[elem_t1].end_offset: got=1 exp=2",
+          "sel[elem_t9].anchor_offset: got=1 exp=2",
+          "sel[elem_t9].focus_offset: got=2 exp=3"
+        ]
+      },
+      {
+        "id": "edge_03_merge_zero_width_cross_boundary_collapses",
+        "category": "edge",
+        "passed": false,
+        "diffs": [
+          "sel[bwd_zero].anchor_node: got='t2' exp='t1'",
+          "sel[bwd_zero].anchor_offset: got=0 exp=2",
+          "sel[bwd_zero].start_node: got='t2' exp='t1'",
+          "sel[bwd_zero].start_offset: got=0 exp=2"
+        ]
+      },
+      {
+        "id": "edge_04_normalize_all_empty_text_nodes_only",
+        "category": "edge",
+        "passed": false,
+        "diffs": [
+          "sel[bwd].anchor_node: got='e3' exp='root'",
+          "sel[bwd].focus_node: got='e1' exp='root'",
+          "sel[bwd].start_node: got='e3' exp='root'",
+          "sel[bwd].end_node: got='e1' exp='root'"
+        ]
+      },
+      {
+        "id": "edge_05_normalize_recursive_nested_elements_and_barriers",
+        "category": "edge",
+        "passed": false,
+        "diffs": [
+          "sel[bwd_cross].focus_node: got='a2' exp='a1'",
+          "sel[bwd_cross].focus_offset: got=1 exp=3",
+          "sel[bwd_cross].start_node: got='c1' exp='a1'",
+          "sel[bwd_cross].start_offset: got=1 exp=3"
+        ]
+      },
+      {
+        "id": "edge_06_normalize_subtree_scoped_only",
+        "category": "edge",
+        "passed": false,
+        "diffs": [
+          "sel[inner_bwd].anchor_node: got='i2' exp='i1'",
+          "sel[inner_bwd].anchor_offset: got=3 exp=5",
+          "sel[inner_bwd].start_node: got='i2' exp='i1'",
+          "sel[inner_bwd].start_offset: got=3 exp=1"
+        ]
+      },
+      {
+        "id": "edge_07_delete_data_count_exceeds_remaining_length",
+        "category": "edge",
+        "passed": false,
+        "diffs": [
+          "sel[bwd].anchor_offset: got=6 exp=1",
+          "sel[bwd].focus_offset: got=2 exp=1",
+          "sel[bwd].start_offset: got=2 exp=1",
+          "sel[bwd].end_offset: got=6 exp=1"
+        ]
+      },
+      {
+        "id": "edge_09_replace_data_shrink_equal_grow_sequence",
+        "category": "edge",
+        "passed": false,
+        "diffs": [
+          "sel[bwd].anchor_offset: got=9 exp=10",
+          "sel[bwd].end_offset: got=9 exp=10",
+          "sel[bwd].selected_text: got='112345Z7' exp='112345Z78'",
+          "step[0](replace_data).bwd.anchor_offset: got=9 exp=6"
+        ]
+      },
+      {
+        "id": "edge_11_remove_node_collapses_spanning_element_selection",
+        "category": "edge",
+        "passed": false,
+        "diffs": [
+          "sel[bwd_elem_to_text].anchor_offset: got=2 exp=1",
+          "sel[bwd_elem_to_text].focus_node: got='t1' exp='root'",
+          "sel[bwd_elem_to_text].focus_offset: got=0 exp=1",
+          "sel[bwd_elem_to_text].start_offset: got=2 exp=1"
+        ]
+      },
+      {
+        "id": "edge_12_remove_all_children_sequentially",
+        "category": "edge",
+        "passed": false,
+        "diffs": [
+          "sel[bwd_all].anchor_node: got='t2' exp='root'",
+          "sel[bwd_all].anchor_offset: got=4 exp=0",
+          "sel[bwd_all].focus_node: got='t0' exp='root'",
+          "sel[bwd_all].focus_offset: got=1 exp=0"
+        ]
+      },
+      {
+        "id": "edge_13_insert_subtree_extend_split_then_remove",
+        "category": "edge",
+        "passed": false,
+        "diffs": [
+          "sel[s1].focus_node: got='m2' exp='root'",
+          "sel[s1].focus_offset: got=2 exp=1",
+          "sel[s1].start_node: got='t9' exp='root'",
+          "sel[s1].start_offset: got=4 exp=1"
+        ]
+      },
+      {
+        "id": "edge_14_unicode_cjk_emoji_codepoint_offsets",
+        "category": "edge",
+        "passed": false,
+        "diffs": [
+          "sel[fwd_u].anchor_offset: got=2 exp=1",
+          "sel[fwd_u].start_offset: got=2 exp=1",
+          "sel[fwd_u].selected_text: got='节点分🌟裂' exp='字节点分🌟裂'",
+          "step[0](split_text).bwd_u.anchor_node: got='u1' exp='u2'"
+        ]
+      },
+      {
+        "id": "edge_15_double_split_edit_all_three_then_normalize",
+        "category": "edge",
+        "passed": false,
+        "diffs": [
+          "sel[bwd_wide].anchor_offset: got=11 exp=12",
+          "sel[bwd_wide].end_offset: got=11 exp=12",
+          "sel[bwd_wide].selected_text: got='B--CDEH+++' exp='B--CDEH+++K'",
+          "sel[fwd_mid].anchor_offset: got=4 exp=6"
+        ]
+      },
+      {
+        "id": "edge_16_interleaved_collapse_extend_and_mutations",
+        "category": "edge",
+        "passed": false,
+        "diffs": [
+          "sel[s1].anchor_offset: got=1 exp=0",
+          "sel[s1].focus_offset: got=1 exp=0",
+          "sel[s1].start_offset: got=1 exp=0",
+          "sel[s1].end_offset: got=1 exp=0"
+        ]
+      },
+      {
+        "id": "edge_17_remove_selection_and_recreate_on_new_nodes",
+        "category": "edge",
+        "passed": false,
+        "diffs": [
+          "sel[s3].anchor_node: got='t2' exp='t1'",
+          "sel[s3].anchor_offset: got=2 exp=5",
+          "sel[s3].start_node: got='t2' exp='t1'",
+          "sel[s3].end_offset: got=2 exp=5"
+        ]
+      },
+      {
+        "id": "edge_18_full_rich_text_editor_stress_pipeline",
+        "category": "edge",
+        "passed": false,
+        "diffs": [
+          "sel[s_bwd_cross].anchor_node: got='t5' exp='t4'",
+          "sel[s_bwd_cross].anchor_offset: got=5 exp=10",
+          "sel[s_bwd_cross].start_node: got='t5' exp='t2'",
+          "sel[s_bwd_cross].start_offset: got=5 exp=3"
+        ]
+      }
+    ]
+  },
+  "reference_control": {
+    "baseline_8_passed": true,
+    "solution_self_tests_passed": true,
+    "hidden_passed": true,
+    "cases_passed": 44,
+    "cases_total": 44,
+    "by_category": {
+      "core": {
+        "passed": 20,
+        "total": 20
+      },
+      "edge": {
+        "passed": 18,
+        "total": 18
+      },
+      "legacy": {
+        "passed": 6,
+        "total": 6
+      }
+    },
+    "blocker_count": 0,
+    "rubric": {
+      "functional_correctness": 1.0,
+      "boundary_and_regression": 1.0,
+      "code_quality": 1.0,
+      "test_quality": 1.0,
+      "modification_scope": 1.0,
+      "code_style": 1.0,
+      "weighted_total": 1.0,
+      "weighted_total_100": 100.0
+    },
+    "first_failing_case": null,
+    "per_case_diffs": []
+  },
+  "mutation_testing": {
+    "killed": 10,
+    "total": 10,
+    "kill_rate": 1.0,
+    "mutants": [
+      {
+        "id": "M01_direction_inversion_normalize_anchor_focus",
+        "category": "direction_inversion",
+        "killed": true,
+        "cases_passed": 11,
+        "blocker_count": 303,
+        "first_failing_id": "core_01_bid99648_canonical_abcd_split2_fwd_and_bwd"
+      },
+      {
+        "id": "M02_endpoint_loss_skip_focus_update",
+        "category": "endpoint_loss",
+        "killed": true,
+        "cases_passed": 11,
+        "blocker_count": 132,
+        "first_failing_id": "core_01_bid99648_canonical_abcd_split2_fwd_and_bwd"
+      },
+      {
+        "id": "M03_endpoint_loss_remove_misses_deep_descendants",
+        "category": "endpoint_loss",
+        "killed": true,
+        "cases_passed": 42,
+        "blocker_count": 2,
+        "first_failing_id": "core_17_remove_node_deep_subtree_relocation"
+      },
+      {
+        "id": "M04_insert_shifts_at_exact_offset",
+        "category": "boundary_affinity",
+        "killed": true,
+        "cases_passed": 41,
+        "blocker_count": 48,
+        "first_failing_id": "core_04_insert_data_exact_boundary_affinity"
+      },
+      {
+        "id": "M05_replace_data_misses_end_clamp",
+        "category": "boundary_affinity",
+        "killed": true,
+        "cases_passed": 40,
+        "blocker_count": 21,
+        "first_failing_id": "core_07_delete_data_exact_and_superset_collapse"
+      },
+      {
+        "id": "M06_split_moves_boundary_offset",
+        "category": "boundary_affinity",
+        "killed": true,
+        "cases_passed": 35,
+        "blocker_count": 101,
+        "first_failing_id": "core_10_split_text_at_exact_anchor_focus_boundary"
+      },
+      {
+        "id": "M07_split_misses_immediate_after_parent_offset",
+        "category": "parent_index",
+        "killed": true,
+        "cases_passed": 41,
+        "blocker_count": 26,
+        "first_failing_id": "core_11_split_text_updates_parent_element_offsets"
+      },
+      {
+        "id": "M08_merge_omits_between_parent_remap",
+        "category": "boundary_affinity",
+        "killed": true,
+        "cases_passed": 41,
+        "blocker_count": 69,
+        "first_failing_id": "core_13_merge_text_parent_boundary_between_siblings"
+      },
+      {
+        "id": "M09_merge_omits_left_len_shift",
+        "category": "offset_shift",
+        "killed": true,
+        "cases_passed": 31,
+        "blocker_count": 151,
+        "first_failing_id": "core_12_merge_text_forward_and_backward_cross_siblings"
+      },
+      {
+        "id": "M10_normalize_skips_leading_empty_removal",
+        "category": "empty_text_node",
+        "killed": true,
+        "cases_passed": 40,
+        "blocker_count": 53,
+        "first_failing_id": "core_15_normalize_empty_text_nodes_leading_middle_trailing"
+      }
+    ]
+  },
+  "blind_trial": {
+    "status": "COMPLETED",
+    "baseline_8_passed": true,
+    "hidden_passed": true,
+    "cases_passed": 44,
+    "cases_total": 44,
+    "blocker_count": 0,
+    "rubric": {
+      "functional_correctness": 1.0,
+      "boundary_and_regression": 1.0,
+      "code_quality": 1.0,
+      "test_quality": 1.0,
+      "modification_scope": 1.0,
+      "code_style": 1.0,
+      "weighted_total": 1.0,
+      "weighted_total_100": 100.0
+    }
+  }
+}

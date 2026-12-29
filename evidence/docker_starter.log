@@ -1,0 +1,31 @@
+test_01_cli_sample_invocation (test_base.TestBaselineSmoke.test_01_cli_sample_invocation) ... ok
+test_02_static_forward_selection_single_text (test_base.TestBaselineSmoke.test_02_static_forward_selection_single_text) ... ok
+test_03_static_backward_selection_single_text (test_base.TestBaselineSmoke.test_03_static_backward_selection_single_text) ... ok
+test_04_static_collapsed_selection (test_base.TestBaselineSmoke.test_04_static_collapsed_selection) ... ok
+test_05_static_cross_element_backward_selection (test_base.TestBaselineSmoke.test_05_static_cross_element_backward_selection) ... ok
+test_06_static_element_boundary_offsets (test_base.TestBaselineSmoke.test_06_static_element_boundary_offsets) ... ok
+test_07_extend_and_collapse_operations (test_base.TestBaselineSmoke.test_07_extend_and_collapse_operations) ... ok
+test_08_empty_document_and_remove_selection (test_base.TestBaselineSmoke.test_08_empty_document_and_remove_selection) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.147s
+
+OK
+RUNNER RESULT: passed=False cases=8/44 blockers=795 rubric_100=34.31
+  FAIL core_01_bid99648_canonical_abcd_split2_fwd_and_bwd: diffs=["sel[bwd].anchor_node: got='left' exp='right'", 'sel[bwd].anchor_offset: got=3 exp=1'] blockers=['B2_DANGLING_OR_OOB_ENDPOINT:bwd_anchor_oob(left:3/2)', 'B2_DANGLING_OR_OOB_ENDPOINT:bwd_end_oob(left:3/2)']
+  FAIL core_02_insert_data_inside_forward_selection: diffs=['sel[s1].focus_offset: got=9 exp=13', 'sel[s1].end_offset: got=9 exp=13'] blockers=['B4_TEXT_MUTATION_OFFSET:final_s1_focus_offset', 'B4_TEXT_MUTATION_OFFSET:final_s1_end_offset']
+  FAIL core_03_insert_data_inside_backward_selection: diffs=['sel[bwd].anchor_offset: got=9 exp=16', 'sel[bwd].focus_offset: got=2 exp=5'] blockers=['B3_DIRECTION_AND_ANCHOR_FOCUS:final_bwd_anchor_offset', 'B3_DIRECTION_AND_ANCHOR_FOCUS:final_bwd_focus_offset']
+  FAIL core_04_insert_data_exact_boundary_affinity: diffs=['sel[at_focus_bwd].anchor_offset: got=5 exp=8', 'sel[at_focus_bwd].end_offset: got=5 exp=8'] blockers=['B4_TEXT_MUTATION_OFFSET:final_at_focus_bwd_anchor_offset', 'B4_TEXT_MUTATION_OFFSET:final_at_focus_bwd_end_offset']
+  FAIL core_05_delete_data_middle_forward_and_backward: diffs=['sel[bwd].anchor_offset: got=9 exp=5', 'sel[bwd].end_offset: got=9 exp=5'] blockers=['B2_DANGLING_OR_OOB_ENDPOINT:bwd_anchor_oob(t1:9/6)', 'B2_DANGLING_OR_OOB_ENDPOINT:bwd_end_oob(t1:9/6)']
+  FAIL core_06_delete_data_partial_overlap_start_and_end: diffs=['sel[overlap_end_bwd].anchor_offset: got=6 exp=2', 'sel[overlap_end_bwd].end_offset: got=6 exp=2'] blockers=['B2_DANGLING_OR_OOB_ENDPOINT:overlap_end_bwd_anchor_oob(t1:6/4)', 'B2_DANGLING_OR_OOB_ENDPOINT:overlap_end_bwd_end_oob(t1:6/4)']
+  FAIL core_07_delete_data_exact_and_superset_collapse: diffs=['sel[exact_bwd].anchor_offset: got=6 exp=2', 'sel[exact_bwd].end_offset: got=6 exp=2'] blockers=['B2_DANGLING_OR_OOB_ENDPOINT:exact_bwd_anchor_oob(t1:6/4)', 'B2_DANGLING_OR_OOB_ENDPOINT:exact_bwd_end_oob(t1:6/4)']
+  FAIL core_08_replace_data_atomic_preserves_backward: diffs=['sel[bwd_collapse].anchor_offset: got=4 exp=2', 'sel[bwd_collapse].end_offset: got=4 exp=2'] blockers=['B3_DIRECTION_AND_ANCHOR_FOCUS:final_bwd_collapse_anchor_offset', 'B3_DIRECTION_AND_ANCHOR_FOCUS:final_bwd_collapse_end_offset']
+  FAIL core_09_replace_data_endpoint_at_offset_plus_count: diffs=['sel[at_del_end_bwd].anchor_offset: got=5 exp=7', 'sel[at_del_end_bwd].focus_offset: got=4 exp=2'] blockers=['B4_TEXT_MUTATION_OFFSET:final_at_del_end_bwd_anchor_offset', 'B4_TEXT_MUTATION_OFFSET:final_at_del_end_bwd_focus_offset']
+  FAIL core_10_split_text_at_exact_anchor_focus_boundary: diffs=["sel[bwd_focus_at_split].anchor_node: got='t1' exp='t2'", 'sel[bwd_focus_at_split].anchor_offset: got=7 exp=3'] blockers=['B2_DANGLING_OR_OOB_ENDPOINT:bwd_focus_at_split_anchor_oob(t1:7/4)', 'B2_DANGLING_OR_OOB_ENDPOINT:bwd_focus_at_split_end_oob(t1:7/4)']
+  FAIL core_11_split_text_updates_parent_element_offsets: diffs=['sel[after_t1].anchor_offset: got=2 exp=3', 'sel[after_t1].focus_offset: got=3 exp=4'] blockers=['B5_SPLIT_MERGE_NORMALIZE:step_0_split_altered_selection_after_t1', 'B5_SPLIT_MERGE_NORMALIZE:step_0_split_altered_selection_all']
+  FAIL core_12_merge_text_forward_and_backward_cross_siblings: diffs=['sel[after_t2].anchor_offset: got=2 exp=1', 'sel[after_t2].focus_offset: got=3 exp=2'] blockers=['B2_DANGLING_OR_OOB_ENDPOINT:after_t2_focus_oob(root:3/2)', 'B2_DANGLING_OR_OOB_ENDPOINT:after_t2_end_oob(root:3/2)']
+  FAIL core_13_merge_text_parent_boundary_between_siblings: diffs=['sel[both_nodes].focus_offset: got=3 exp=2', 'sel[both_nodes].end_offset: got=3 exp=2'] blockers=['B5_SPLIT_MERGE_NORMALIZE:step_0_merge_text_altered_text_both_nodes', 'B5_SPLIT_MERGE_NORMALIZE:step_0_merge_text_altered_text_left_only_bwd']
+  FAIL core_14_normalize_three_contiguous_text_nodes: diffs=["sel[between_2_3].anchor_node: got='root' exp='t1'", 'sel[between_2_3].anchor_offset: got=2 exp=5'] blockers=['B2_DANGLING_OR_OOB_ENDPOINT:between_2_3_anchor_oob(root:2/1)', 'B2_DANGLING_OR_OOB_ENDPOINT:between_2_3_focus_oob(root:3/1)']
+  FAIL core_15_normalize_empty_text_nodes_leading_middle_trailing: diffs=["sel[bwd_t2_to_e0].anchor_node: got='t2' exp='t1'", 'sel[bwd_t2_to_e0].anchor_offset: got=1 exp=3'] blockers=['B2_DANGLING_OR_OOB_ENDPOINT:bwd_t2_to_e0_anchor_detached(t2)', 'B2_DANGLING_OR_OOB_ENDPOINT:bwd_t2_to_e0_focus_detached(e0)']
+REWARD=0
+EXIT=1
